@@ -12,7 +12,7 @@
 - Core docs (PRD, testing strategy) are captured in this repo.
 
 ## Open decisions
-- Whether to split tooling into a dedicated workspace repo on GitHub.
+- Tooling lives in `code_repo` for this project (decision made).
 - Finalize naming conventions (`descriptions_repo`/`code_repo` vs `descriptions`/`code`).
 - Decide if dry-run or backup modes are in scope for v0.1.
 
