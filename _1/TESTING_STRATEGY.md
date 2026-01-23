@@ -15,7 +15,7 @@
 ### 1. Validation Tests (Fast)
 - Exercise manifest parsing and hard-fail rules without cloning.
 - Examples:
-  - Missing required repos (`descriptions` or `code`).
+  - Missing required repos (`descriptions_repo` or `code_repo`).
   - Duplicate repo names.
   - Missing `default_branch`.
   - Non-absolute `root` after expansion.

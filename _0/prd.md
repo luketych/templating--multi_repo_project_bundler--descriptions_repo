@@ -77,18 +77,18 @@ Primary:
 
 ```
 project-root/            (workspace Git repository)
-├── workspace/
+├── src/
 │   ├── manifest.yaml
-│   ├── bootstrap.sh
-│   └── .gitignore
-├── descriptions/        (Git repository)
-├── code/                (Git repository)
+│   └── bootstrap.sh
+├── .gitignore
+├── descriptions_repo/   (Git repository)
+├── code_repo/           (Git repository)
 └── lab/                 (Git repository, optional)
 ```
 
 ### Key Clarifications
 
-- Folder names are **rigid by default** (the tool assumes `descriptions/`, `code/`, and optional `lab/`).  
+- Folder names are **rigid by default** (the tool assumes `descriptions_repo/`, `code_repo/`, and optional `lab/`).  
 - The workspace is still **configurable by editing the manifest** (rename folders, add more repos, etc.).  
 - **Name must match path**: `name: X` implies folder `X/` at workspace root. No exceptions, no aliasing.
 
@@ -100,8 +100,8 @@ The workspace directory itself MUST be a Git repository and is the entrypoint us
 
 It contains:
 
-- `workspace/manifest.yaml`
-- `workspace/bootstrap.sh`
+- `src/manifest.yaml`
+- `src/bootstrap.sh`
 - workspace-level `.gitignore`
 - Optional future tooling
 
@@ -117,8 +117,8 @@ These slots are required:
 
 | Slot Name | Purpose |
 |---|---|
-| descriptions | Documentation, planning, markdown artifacts |
-| code | Production implementation |
+| descriptions_repo | Documentation, planning, markdown artifacts |
+| code_repo | Production implementation |
 
 ### Optional Slots (v0.1)
 
@@ -141,7 +141,7 @@ These slots are optional:
 ### File Location
 
 ```
-workspace/manifest.yaml
+src/manifest.yaml
 ```
 
 ### Required Fields (v0.1)
@@ -168,8 +168,8 @@ repos:
 
 Manifest MUST include entries for:
 
-- `descriptions`
-- `code`
+- `descriptions_repo`
+- `code_repo`
 
 `lab` is optional. The manifest MAY include additional repos.
 
@@ -180,16 +180,16 @@ Manifest MUST include entries for:
 ### Entry Point
 
 ```
-workspace/bootstrap.sh
+src/bootstrap.sh
 ```
 
 ### Execution Flow
 
-1. Load `workspace/manifest.yaml`
+1. Load `src/manifest.yaml`
 2. Resolve workspace root path
 3. Create root folder if missing
 4. Validate manifest:
-   - required repos exist (`descriptions`, `code`)
+   - required repos exist (`descriptions_repo`, `code_repo`)
    - all `name` fields are unique
    - SSH URL format present
    - `default_branch` present for every repo
@@ -223,9 +223,9 @@ If `git checkout <default_branch>` fails due to uncommitted changes (or any othe
 Bootstrap SHOULD generate or verify a workspace-level `.gitignore` (if missing) containing:
 
 ```
-workspace/.env
-workspace/tmp
-workspace/.cache
+src/.env
+src/tmp
+src/.cache
 .vscode
 .tmux
 .DS_Store
@@ -259,7 +259,7 @@ Windows support is out of scope.
 | Condition | Behavior |
 |---|---|
 | Manifest missing | Exit with error |
-| Required repos missing (descriptions/code) | Exit |
+| Required repos missing (descriptions_repo/code_repo) | Exit |
 | Repo folder exists but not Git | Exit |
 | Default branch missing | Exit |
 | Default branch checkout fails | Exit |
@@ -281,13 +281,13 @@ Example:
 ```
 Workspace root: ~/Dev/AcmeWidget
 
-Cloning descriptions...
-Updating code...
+Cloning descriptions_repo...
+Updating code_repo...
 Updating lab...
 
 Workspace ready:
- - descriptions
- - code
+ - descriptions_repo
+ - code_repo
  - lab
 ```
 
@@ -342,12 +342,12 @@ Engineering delivery is complete when:
 
 ```
 AcmeWidget/
-├── workspace/
+├── src/
 │   ├── manifest.yaml
-│   ├── bootstrap.sh
-│   └── .gitignore
-├── descriptions/
-├── code/
+│   └── bootstrap.sh
+├── .gitignore
+├── descriptions_repo/
+├── code_repo/
 └── lab/ (optional)
 ```
 
@@ -358,11 +358,11 @@ project: acme-widget
 root: ~/Dev/AcmeWidget
 
 repos:
-  - name: descriptions
+  - name: descriptions_repo
     url: git@github.com:acme/acme-widget-descriptions.git
     default_branch: main
 
-  - name: code
+  - name: code_repo
     url: git@github.com:acme/acme-widget.git
     default_branch: main
 

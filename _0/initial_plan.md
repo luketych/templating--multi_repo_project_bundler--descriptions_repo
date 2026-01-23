@@ -2,31 +2,31 @@
 
 ## Scope
 - Implement workspace bootstrapping per PRD v0.1.
-- Add a template manifest at `workspace/manifest.yaml`.
-- Implement `workspace/bootstrap.sh` to validate and sync repos.
+- Add a template manifest at `src/manifest.yaml`.
+- Implement `src/bootstrap.sh` to validate and sync repos.
 - Generate/verify a workspace-level `.gitignore` at repo root.
 
 ## Deliverables
-- `workspace/manifest.yaml` template with required fields.
-- `workspace/bootstrap.sh` with validation, clone/update logic, and logging.
+- `src/manifest.yaml` template with required fields.
+- `src/bootstrap.sh` with validation, clone/update logic, and logging.
 - Root `.gitignore` containing required workspace entries.
 
 ## Manifest Template
 - Fields: `project`, `root`, `repos`.
 - Each repo entry includes `name`, `url` (SSH), `default_branch`.
-- Required repos: `descriptions`, `code`.
+- Required repos: `descriptions_repo`, `code_repo`.
 - Optional repos: `lab`.
 
 ## Bootstrap Script Behavior
 - Use `#!/usr/bin/env bash` and `set -euo pipefail`.
-- Load and validate `workspace/manifest.yaml`.
+- Load and validate `src/manifest.yaml`.
 - Resolve `root` with `~` and environment expansion.
 - Create the root directory if missing.
 - Print workspace root and per-repo actions.
 
 ### Manifest Validation (Hard Fail)
-- `workspace/manifest.yaml` exists.
-- Required repos present: `descriptions`, `code`.
+- `src/manifest.yaml` exists.
+- Required repos present: `descriptions_repo`, `code_repo`.
 - `name` fields are unique and match folder names.
 - `url` is SSH format and `default_branch` is present.
 - `root` resolves to an absolute path.
@@ -45,9 +45,9 @@
 
 ## Root .gitignore
 - Create if missing, append any missing entries idempotently:
-  - `workspace/.env`
-  - `workspace/tmp`
-  - `workspace/.cache`
+  - `src/.env`
+  - `src/tmp`
+  - `src/.cache`
   - `.vscode`
   - `.tmux`
   - `.DS_Store`
