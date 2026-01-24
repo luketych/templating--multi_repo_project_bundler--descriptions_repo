@@ -14,6 +14,7 @@
 ## Manifest Template
 - Fields: `project`, `root`, `repos`.
 - Each repo entry includes `name`, `url` (SSH), `default_branch`.
+- Optional: `managed: false` to skip git operations for a repo.
 - Required repos: `descriptions_repo`, `code_repo`.
 - Optional repos: `lab`.
 

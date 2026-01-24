@@ -67,7 +67,7 @@ Primary:
 
 ## 5. Core User Story
 
-> As a developer, I want to clone one workspace repository and run one command that materializes my full project workspace with all related repositories cloned and ready for work.
+> As a developer, I want to clone the project repos (descriptions, code, optional lab) and run one command that materializes the full workspace bundle and generates a `workspace_repo` to manage it.
 
 ---
 
@@ -76,11 +76,11 @@ Primary:
 ### Logical Layout (Rigid Defaults)
 
 ```
-project-root/            (workspace Git repository)
-├── src/
-│   ├── manifest.yaml
-│   └── bootstrap.sh
-├── .gitignore
+project-root/            (workspace bundle root)
+├── workspace_repo/
+│   ├── src/manifest.yaml
+│   ├── src/bootstrap.sh
+│   └── .gitignore
 ├── descriptions_repo/   (Git repository)
 ├── code_repo/           (Git repository)
 └── lab/                 (Git repository, optional)
@@ -96,7 +96,7 @@ project-root/            (workspace Git repository)
 
 ## 7. Workspace Repository Requirements
 
-The workspace directory itself MUST be a Git repository and is the entrypoint users clone first.
+The `workspace_repo` MUST be a Git repository created/updated by the bootstrap process and is the entrypoint for managing the bundle after setup. Developers clone the project repos first, then run bootstrap to materialize `workspace_repo`.
 
 It contains:
 
@@ -154,6 +154,7 @@ repos:
   - name: <folder_name>          # MUST match folder path under root
     url: <git_url>               # SSH only (e.g., git@github.com:org/repo.git)
     default_branch: <branch>     # required; hard-enforced
+    managed: <bool>              # optional; set false to skip git operations
 ```
 
 ### Constraints
@@ -163,6 +164,7 @@ repos:
 - No aliasing / mapping fields (no `path:` property)
 - SSH URLs only
 - `default_branch` is mandatory and hard-failed if missing
+- `managed: false` skips clone/update and only checks that the path exists
 
 ### Minimum Required Repos
 
@@ -316,7 +318,7 @@ Workspace ready:
 ## 17. Success Criteria
 
 - New contributor setup time < 2 minutes
-- One command setup after cloning workspace repo
+- One command setup after cloning project repos
 - No Git submodules
 - No repository coupling
 - Repeatable, deterministic behavior
@@ -342,10 +344,10 @@ Engineering delivery is complete when:
 
 ```
 AcmeWidget/
-├── src/
-│   ├── manifest.yaml
-│   └── bootstrap.sh
-├── .gitignore
+├── workspace_repo/
+│   ├── src/manifest.yaml
+│   ├── src/bootstrap.sh
+│   └── .gitignore
 ├── descriptions_repo/
 ├── code_repo/
 └── lab/ (optional)
